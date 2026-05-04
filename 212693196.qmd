@@ -1,0 +1,101 @@
+---
+title: "212693196"
+author: "Roni Gez"
+format: html
+editor: visual
+---
+
+# Part 1
+
+### Question 1: You made changes to analysis.R and want to commit them with the message “update analysis”. Which command is correct?
+
+```{r}
+# the answer is: 2. git commit -m “update analysis”
+```
+
+### Question 2:You want to try a new analysis approach without affecting the main version of your project. What should you use?
+
+```{r}
+# the answer is: 1. A new branch.
+```
+
+### Question 3: In Git, what is the purpose of a .gitignore file?
+
+```{r}
+# the answer is: 1. To list files that should not be tracked by Git.
+```
+
+# Part 2
+
+### Question 1
+
+```{bash}
+mkdir ANS1
+cp  ./ADS_Q1/NEW_DATA/ecommerce_product_dataset.csv ./ANS1
+cd ./ANS1
+mv ecommerce_product_dataset.csv DF1.csv
+cd ../
+rmdir ./ADS_Q1/Report
+```
+
+### Question 2
+
+```{r}
+library(readr)
+DF1  = read_csv('C:/Users/USER/ANS1/DF1.csv')
+selectedDF1 = DF1[,c(1,2,3,8)]
+thirdFromEnd = selectedDF1[c(nrow(selectedDF1)-2),]
+
+if(thirdFromEnd$Discount > 0){
+  print('the discount amount is:')
+  print(thirdFromEnd$Discount)
+}
+
+```
+
+### Question 3
+
+```{r}
+library(readr)
+DF1  = read_csv('C:/Users/USER/ANS1/DF1.csv')
+categoryVec = as.vector(DF1[,c("Category")])
+categoryVec= categoryVec[["Category"]]
+
+flagsCount = length(categoryVec[categoryVec=="Flags"])
+cookwareCount = length(categoryVec[categoryVec=="Cookware"])
+electronicsCount = length(categoryVec[categoryVec=="Electronics"])
+
+if(flagsCount > cookwareCount &&  electronicsCount > cookwareCount){
+   print("cookware is smallest")
+}
+
+if(cookwareCount > flagsCount &&  electronicsCount > flagsCount){
+   print("flags is smallest")
+}
+
+if(cookwareCount > electronicsCount &&  flagsCount > electronicsCount){
+   print("electronics is smallest")
+}
+
+flasgRows = DF1[DF1$Category =='Flags',]
+
+```
+
+### Question 4
+
+```{bash}
+git init
+git add .
+git commit -m "my quiz answers"
+git branch -M master
+git remote add origin https://github.com/RoniGez1/myFirstQuiz.git
+git push -u origin master
+```
+
+[My GitHub Repository](https://github.com/RoniGez1/myFirstQuiz.git)
+
+### Question 5
+
+```{bash}
+git clone https://github.com/RoniGez1/myFirstQuiz.git
+```
